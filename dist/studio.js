@@ -1,10 +1,8 @@
 'use strict';
 const el=id=>document.getElementById(id);
-let selected='',audio,sound=false;
+let selected='';
 const seats=['1A',...['2','3','4','5'].flatMap(row=>['A','B','C'].map(letter=>row+letter))];
-function chime(freq=440){if(!sound||!audio)return;const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*1.45,t+.14);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.065,t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.25);}
-el('sound').onclick=async()=>{try{audio??=new AudioContext();await audio.resume();sound=!sound;el('sound').textContent='♫  Sound '+(sound?'on':'off');el('sound').setAttribute('aria-pressed',sound);chime();}catch{el('sound').textContent='Sound unavailable';}};
-el('issue').onclick=()=>{el('passSeat').textContent=selected;el('pass').showModal();chime(570);};el('close').onclick=()=>el('pass').close();
+el('issue').onclick=()=>{el('passSeat').textContent=selected;el('pass').showModal();};el('close').onclick=()=>el('pass').close();
 const vista=el('vista'),vc=vista.getContext('2d'),travel=el('travel');
 const phonePortrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
 function selectRoadView() {
@@ -46,7 +44,6 @@ function choose(id){
  selected=id;el('seatlabel').textContent='Seat '+id+' · '+(id.endsWith('B')?'Aisle':'Window');
  el('issue').disabled=false;
  for(const b of [...el('seats').children,...pins.children])b.setAttribute('aria-pressed',b.textContent===id);
- chime(350);
 }
 for(const id of seats){
  const b=document.createElement('button');b.textContent=id;b.setAttribute('aria-label','Seat '+id);
@@ -94,3 +91,5 @@ window.addEventListener('scroll',scheduleScenes,{passive:true});
 window.addEventListener('resize',scheduleScenes);
 reduced.addEventListener('change',()=>{lastProgress=-1;scheduleScenes();});
 syncScenes();
+
+import('./route-menu.js');

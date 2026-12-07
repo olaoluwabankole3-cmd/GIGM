@@ -36,3 +36,60 @@ dialog{border:0;border-radius:18px;width:min(430px,94vw);padding:24px;color:var(
   100%{transform:scale(1);animation-timing-function:linear}
 }
 @media(prefers-reduced-motion:reduce){.departureIntro{display:none}}
+
+.routeToggle{display:none}
+@media(max-width:700px){
+  .studioHeader[data-route-menu]{position:fixed;background:linear-gradient(180deg,#101816ed,#1018167a 78%,transparent)}
+  .studioHeader[data-route-menu] .studio{display:block;padding-left:9px;border-color:#ffffff41;font-size:.84rem;line-height:1.15}
+  .studioHeader[data-route-menu] .brand{flex-shrink:0}
+  .studioHeader ~ main :is(#cabin,#water){scroll-margin-top:68px}
+  header[data-route-menu] .routeToggle{
+    display:inline-flex;gap:9px;min-height:44px;margin-left:auto;padding:0 11px 0 13px;
+    flex-shrink:0;border:1px solid #fff4;border-radius:12px;background:#14201ef2;color:#fff;
+    font-weight:700;font-size:.9rem;box-shadow:0 4px 14px #0003
+  }
+  .routeToggle .routeGlyph{
+    display:grid;place-content:center;justify-items:start;gap:4px;
+    width:27px;height:26px;padding-left:7px;border-left:1px dashed #fff5
+  }
+  .routeGlyph i{
+    position:relative;display:block;width:17px;height:2px;border-radius:2px;background:#fff;
+    transition:transform .2s,opacity .2s
+  }
+  .routeGlyph i:nth-child(2){width:13px;background:var(--red)}
+  .routeGlyph i:nth-child(3){width:9px}
+  .routeGlyph i:nth-child(2)::after{
+    content:"";position:absolute;right:-3px;top:-1px;width:4px;height:4px;border-radius:50%;background:var(--red)
+  }
+  .routeToggle[aria-expanded=true] .routeGlyph i:first-child{transform:translateY(6px) rotate(45deg)}
+  .routeToggle[aria-expanded=true] .routeGlyph i:nth-child(2){opacity:0}
+  .routeToggle[aria-expanded=true] .routeGlyph i:last-child{width:17px;transform:translateY(-6px) rotate(-45deg)}
+  header[data-route-menu] .routeToggle + nav{
+    display:none;position:absolute;top:calc(100% + 3px);right:var(--edge);width:min(335px,calc(100vw - 2 * var(--edge)));
+    max-height:calc(100dvh - 88px);overflow:auto;overscroll-behavior:contain;margin:0;padding:8px 13px;
+    border:1px solid #ffffff47;border-radius:18px;background:#182321;color:#fff;
+    box-shadow:0 16px 39px #080c0b99
+  }
+  header[data-route-menu] .routeToggle[aria-expanded=true] + nav{
+    display:grid;gap:0;animation:routes-arrive .22s ease-out both
+  }
+  header[data-route-menu] .routeToggle + nav a{
+    position:relative;display:flex;justify-content:flex-start;gap:14px;min-height:54px;margin:0;
+    padding:9px 9px 9px 28px;border-bottom:1px solid #ffffff24;font-size:1.06rem;font-weight:600
+  }
+  header[data-route-menu] .routeToggle + nav a:last-child{border-bottom:0}
+  header[data-route-menu] .routeToggle + nav a::before{
+    content:"";position:absolute;z-index:1;left:6px;width:8px;height:8px;border-radius:50%;
+    border:2px solid #ff8a74;background:#182321
+  }
+  header[data-route-menu] .routeToggle + nav a:not(:last-child)::after{
+    content:"";position:absolute;left:11px;top:50%;height:100%;border-left:1px dashed #ff8a74a0
+  }
+  header[data-route-menu] .routeToggle + nav a:hover{color:#ffad9d}
+  header[data-route-menu] .routeToggle + nav a:focus-visible{outline-offset:-3px;border-radius:6px}
+}
+@keyframes routes-arrive{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  header[data-route-menu] .routeToggle[aria-expanded=true] + nav{animation:none}
+  .routeGlyph i{transition:none}
+}

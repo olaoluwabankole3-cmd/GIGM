@@ -41,3 +41,5 @@ if (search) {
     document.getElementById('matches').textContent = count ? count + (count === 1 ? ' listing' : ' listings') : 'No matches. Try a terminal name or a nearby city.';
   });
 }
+
+import('./route-menu.js');
