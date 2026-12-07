@@ -17,3 +17,22 @@ dialog{border:0;border-radius:18px;width:min(430px,94vw);padding:24px;color:var(
   .waterPhoto img{object-position:center}
   #vista{height:clamp(200px,42svh,420px)}
 }
+
+.brand img{display:block;width:1.9em;height:auto}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.departureIntro[hidden]{display:none}
+.departureIntro{position:fixed;inset:0;z-index:10;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.introCurtain{position:absolute;inset:0;width:100%;height:100%}
+.introAperture{transform-origin:500px 500px;transform:scale(0);animation:open-window 1.8s both}
+.introMark{position:relative;width:clamp(120px,16vw,235px);height:auto;animation:wordmark-reveal 1.8s both}
+@keyframes wordmark-reveal{
+  0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(5px)}
+  26%{opacity:1;clip-path:inset(0);transform:translateY(0)}
+  50%{opacity:1;clip-path:inset(0);transform:translateY(0)}
+  66%,100%{opacity:0;clip-path:inset(0);transform:translateY(-5px)}
+}
+@keyframes open-window{
+  0%,53%{transform:scale(0)}
+  100%{transform:scale(1);animation-timing-function:linear}
+}
+@media(prefers-reduced-motion:reduce){.departureIntro{display:none}}

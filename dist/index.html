@@ -1,6 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b2223"><title>Departure Studio | GIG Mobility concept by Apex Sync</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="desk.css"></head><body>
-<header><a class="brand" href="#air" aria-label="GIG Mobility home">GIG<span>M</span></a><span class="studio">Departure Studio</span><nav aria-label="Travel modes"><a href="#air">Air</a><a href="#cabin">Road</a><a href="#water">Water</a><a href="directory.html">Travel desk</a></nav><button id="sound" aria-pressed="false">Sound off</button></header>
+<div class="departureIntro" id="departureIntro" hidden aria-hidden="true">
+  <svg class="introCurtain" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs><mask id="aperture"><rect width="1000" height="1000" fill="white"/><rect class="introAperture" x="-400" y="-720" width="1800" height="2440" rx="760" fill="black"/></mask></defs>
+    <rect width="1000" height="1000" fill="#e21d00" mask="url(#aperture)"/>
+  </svg>
+  <img class="introMark" src="gigm-wordmark.svg" alt="" width="306" height="80">
+</div>
+<script>
+(() => {
+  const intro = document.getElementById('departureIntro');
+  const replay = new URLSearchParams(location.search).get('intro') === '1';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || location.hash) return;
+  try {
+    if (!replay && sessionStorage.getItem('gigm-intro-seen')) return;
+    sessionStorage.setItem('gigm-intro-seen','1');
+  } catch { /* Storage may be disabled in a private session. */ }
+  const listeners = new AbortController();
+  function finish() {
+    intro.hidden = true;
+    listeners.abort();
+  }
+  for (const event of ['pointerdown','wheel','keydown','touchstart','pagehide']) {
+    window.addEventListener(event,finish,{passive:true,signal:listeners.signal});
+  }
+  motion.addEventListener('change',finish,{signal:listeners.signal});
+  intro.addEventListener('animationend',event => {
+    if (event.animationName === 'open-window') finish();
+  },{signal:listeners.signal});
+  intro.hidden = false;
+  setTimeout(finish,2100);
+})();
+</script>
+<header><a class="brand" href="#air" aria-label="GIG Mobility home"><img src="gigm-wordmark.svg" alt="GIGM"></a><span class="studio">Departure Studio</span><nav aria-label="Travel modes"><a href="#air">Air</a><a href="#cabin">Road</a><a href="#water">Water</a><a href="directory.html">Travel desk</a></nav><button id="sound" aria-pressed="false">Sound off</button></header>
 <main>
 <section id="air" aria-label="From the aircraft window to the terminal">
 <div class="stage" id="stage">
