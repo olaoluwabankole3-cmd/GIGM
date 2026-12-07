@@ -26,11 +26,15 @@
     window.addEventListener(event,finish,{passive:true,signal:listeners.signal});
   }
   motion.addEventListener('change',finish,{signal:listeners.signal});
-  intro.addEventListener('animationend',event => {
-    if (event.animationName === 'open-window') finish();
-  },{signal:listeners.signal});
   intro.hidden = false;
-  setTimeout(finish,2100);
+  const aperture = intro.querySelector('.introAperture');
+  if (typeof aperture.getAnimations === 'function') {
+    const [opening] = aperture.getAnimations();
+    if (opening) opening.finished.then(finish,finish);
+    else finish();
+  } else {
+    setTimeout(finish,3000);
+  }
 })();
 </script>
 <header><a class="brand" href="#air" aria-label="GIG Mobility home"><img src="gigm-wordmark.svg" alt="GIGM"></a><span class="studio">Departure Studio</span><nav aria-label="Travel modes"><a href="#air">Air</a><a href="#cabin">Road</a><a href="#water">Water</a><a href="directory.html">Travel desk</a></nav><button id="sound" aria-pressed="false">Sound off</button></header>
